@@ -34,3 +34,12 @@ console.log(searchList.findIndex("dog"), searchList.findIndex("cat"), searchList
 console.log(searchList.toString());
 console.log(list.toString());
 console.log(`[${emptyList.toString()}]`);
+
+const petList = new LinkedList();
+petList.append("dog");
+petList.append("cat");
+petList.append("parrot");
+petList.append("hamster");
+petList.append("snake");
+petList.append("turtle");
+console.log(petList.toString());

@@ -88,4 +88,44 @@ export class LinkedList {
 			return headNode.value;
 		}
 	}
+
+	findIndex(value) {
+		let currentNode = this.headNode;
+		let currentIndex = 0;
+
+		while (currentNode !== null && currentNode.value !== value) {
+			currentNode = currentNode.nextNode;
+			currentIndex++;
+		}
+
+		if (currentNode === null) {
+			return -1;
+		} else {
+			return currentIndex;
+		}
+	}
+
+	contains(value) {
+		return this.findIndex(value) !== -1;
+	}
+
+	toString() {
+		if (this.headNode === null) {
+			return "";
+		} else {
+			let result = "";
+			let currentNode = this.headNode;
+
+			while (currentNode !== null) {
+				if (currentNode.nextNode !== null) {
+					result += `( ${currentNode.value} ) -> `
+				} else {
+					result += `( ${currentNode.value} ) -> null`
+				}
+				currentNode = currentNode.nextNode;
+			}
+
+			return result;
+		}
+	}
 }

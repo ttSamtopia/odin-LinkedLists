@@ -25,4 +25,35 @@ export class LinkedList {
 		newNode.nextNode = this.headNode;
 		this.headNode = newNode;
 	}
+
+	head() {
+		return this.headNode === null ? undefined : this.headNode.value;
+	}
+
+	tail() {
+		let currentNode = this.headNode;
+		if (currentNode === null) {
+			return undefined;
+		} else {
+			while (currentNode.nextNode !== null) {
+				currentNode = currentNode.nextNode;
+			}
+			return currentNode.value;
+		}
+	}
+
+	size() {
+		let count = 0;
+		if (this.headNode === null) {
+			return count;
+		} else {
+			let currentNode = this.headNode;
+			count++;
+			while (currentNode.nextNode !== null) {
+				currentNode = currentNode.nextNode;
+				count++;
+			}
+			return count;
+		}
+	}
 }

@@ -56,4 +56,36 @@ export class LinkedList {
 			return count;
 		}
 	}
+
+	at(index) {
+		if (index < 0) {
+			return undefined;
+		}
+		let currentNode = this.headNode;
+
+		for (
+			let currentIndex = 0;
+			currentNode !== null && currentIndex < index;
+			currentIndex++
+		) {
+			currentNode = currentNode.nextNode;
+		}
+
+		if (currentNode === null) {
+			return undefined;
+		} else {
+			return currentNode.value;
+		}
+	}
+
+	pop() {
+		const headNode = this.headNode;
+
+		if (headNode === null) {
+			return undefined;
+		} else {
+			this.headNode = headNode.nextNode;
+			return headNode.value;
+		}
+	}
 }

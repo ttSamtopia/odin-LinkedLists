@@ -13,3 +13,13 @@ list.append("cat");
 list.prepend("parrot");
 console.log(JSON.stringify(list, null, 2));
 console.log(list.size(), list.head(), list.tail());
+
+console.log(list.at(0), list.at(2), list.at(3), list.at(-1));
+console.log(emptyList.at(0));
+
+console.log(emptyList.pop());
+console.log(oneNodeList.pop(), oneNodeList.size(), oneNodeList.head(), oneNodeList.tail());
+console.log(list.pop(), list.size(), list.head(), list.tail());
+console.log(list.pop(), list.pop(), list.pop(), list.size());
+list.append("fish");
+console.log(list.size(), list.head(), list.tail());

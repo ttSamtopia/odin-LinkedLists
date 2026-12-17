@@ -118,14 +118,56 @@ export class LinkedList {
 
 			while (currentNode !== null) {
 				if (currentNode.nextNode !== null) {
-					result += `( ${currentNode.value} ) -> `
+					result += `( ${currentNode.value} ) -> `;
 				} else {
-					result += `( ${currentNode.value} ) -> null`
+					result += `( ${currentNode.value} ) -> null`;
 				}
 				currentNode = currentNode.nextNode;
 			}
 
 			return result;
+		}
+	}
+
+	insertAt(index, ...values) {
+		if (index < 0 || index > this.size()) {
+			throw new RangeError("Index is not in range");
+		}
+
+		let currentNode = this.headNode;
+		let previousNode = null;
+
+		for (let currentIndex = 0; currentIndex < index; currentIndex++) {
+			previousNode = currentNode;
+			currentNode = currentNode.nextNode;
+		}
+
+		values.forEach((currentValue) => {
+			const newNode = new Node(currentValue, currentNode);
+			if (previousNode === null) {
+				this.headNode = newNode;
+			} else {
+				previousNode.nextNode = newNode;
+			}
+			previousNode = newNode;
+		});
+	}
+
+	removeAt(index) {
+		if (index < 0 || index >= this.size()) {
+			throw new RangeError("Index is not in range");
+		}
+
+		if (index === 0) {
+			this.headNode = this.headNode.nextNode;
+		} else {
+			let currentNode = this.headNode;
+			let previousNode = null;
+			for (let currentIndex = 0; currentIndex < index; currentIndex++) {
+				previousNode = currentNode;
+				currentNode = currentNode.nextNode;
+			}
+			previousNode.nextNode = currentNode.nextNode;
 		}
 	}
 }

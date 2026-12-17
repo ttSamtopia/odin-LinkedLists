@@ -23,3 +23,14 @@ console.log(list.pop(), list.size(), list.head(), list.tail());
 console.log(list.pop(), list.pop(), list.pop(), list.size());
 list.append("fish");
 console.log(list.size(), list.head(), list.tail());
+
+const searchList = new LinkedList();
+searchList.append("dog");
+searchList.append("cat");
+searchList.append("dog");
+console.log(searchList.contains("cat"), searchList.contains("fish"), emptyList.contains("dog"));
+console.log(searchList.findIndex("dog"), searchList.findIndex("cat"), searchList.findIndex("fish"), emptyList.findIndex("dog"));
+
+console.log(searchList.toString());
+console.log(list.toString());
+console.log(`[${emptyList.toString()}]`);

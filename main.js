@@ -1,4 +1,7 @@
 import { LinkedList } from "./linkedList.js";
 
 const list = new LinkedList();
-console.log(list);
+list.append("dog");
+list.append("cat");
+list.prepend("parrot");
+console.log(JSON.stringify(list, null, 2));

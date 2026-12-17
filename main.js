@@ -1,1 +1,4 @@
-console.log("Main.js is loaded!");
+import { LinkedList } from "./linkedList.js";
+
+const list = new LinkedList();
+console.log(list);
